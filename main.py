@@ -28,7 +28,17 @@ def output_path():
     return "./entry.txt"
 
 
+def validate_entry(text):
+    """Revision pass: reject blank or padded text before writing."""
+    if not text or text != text.strip():
+        raise ValueError("entry must be non-empty with no padding")
+    if len(text.split()) < 3:
+        raise ValueError("entry is too short to land as a joke")
+    return text
+
+
 def main():
+    validate_entry(ENTRY)
     assert 0 < len(ENTRY) <= LIMIT, f"{len(ENTRY)} chars exceeds limit {LIMIT}"
     assert ENTRY.strip() == ENTRY and "\n" not in ENTRY
     destination = output_path()
